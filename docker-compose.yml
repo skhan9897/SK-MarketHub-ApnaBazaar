@@ -1,52 +1,83 @@
 version: '3.8'
 
 services:
-  mysql:
-    image: mysql:8.0
-    container_name: sk-markethub-mysql
+  # 1. PostgreSQL 16 Database Container
+  postgres:
+    image: postgres:16-alpine
+    container_name: skbazaarhub-postgres
     restart: always
     environment:
-      MYSQL_ROOT_PASSWORD: Root_Password_2026!
-      MYSQL_DATABASE: sk_markethub_db
-      MYSQL_USER: skmarket
-      MYSQL_PASSWORD: ChangeThis_User_2026!
+      POSTGRES_DB: ${POSTGRES_DB:-sk_bazaarhub_db}
+      POSTGRES_USER: ${POSTGRES_USER:-skbazaar}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-skbazaar123_prod}
     ports:
-      - "3307:3306"
+      - "5432:5432"
     volumes:
-      - skmarkethub_mysql_data:/var/lib/mysql
+      - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
-      interval: 5s
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-skbazaar}"]
+      interval: 10s
       timeout: 5s
-      retries: 10
+      retries: 5
 
+  # 2. Redis Cache Container
+  redis:
+    image: redis:7-alpine
+    container_name: skbazaarhub-redis
+    restart: always
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+  # 3. Zookeeper Container
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.5.0
+    container_name: skbazaarhub-zookeeper
+    restart: always
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+
+  # 4. Apache Kafka Container
+  kafka:
+    image: confluentinc/cp-kafka:7.5.0
+    container_name: skbazaarhub-kafka
+    restart: always
+    depends_on:
+      - zookeeper
+    ports:
+      - "9092:9092"
+      - "9094:9094"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:29092,PLAINTEXT_HOST://localhost:9092
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+
+  # 5. SK BazaarHub Spring Boot Unified Service
   backend:
     build:
-      context: ./backend
+      context: .
       dockerfile: Dockerfile
-    container_name: sk-markethub-backend
+    container_name: skbazaarhub-backend
     restart: always
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_started
     ports:
       - "8080:8080"
     environment:
-      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/sk_markethub_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata
-      SPRING_DATASOURCE_USERNAME: skmarket
-      SPRING_DATASOURCE_PASSWORD: ChangeThis_User_2026!
-      SK_MARKETHUB_JWT_SECRET: c2stbWFya2V0aHViLXNlY3JldC1qd3Qta2V5LTIwMjYtc2VjdXJlLXNlY3JldC1rZXk=
-    depends_on:
-      mysql:
-        condition: service_healthy
-
-  web:
-    build:
-      context: ./web
-      dockerfile: Dockerfile
-    container_name: sk-markethub-web
-    restart: always
-    ports:
-      - "3000:80"
-    depends_on:
-      - backend
+      SPRING_PROFILES_ACTIVE: prod
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-sk_bazaarhub_db}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-skbazaar}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-skbazaar123_prod}
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      JWT_SECRET: ${JWT_SECRET:-c2stYmF6YWFyaHViLXNlY3JldC1qd3Qta2V5LTIwMjYtc2VjdXJlLXNlY3JldC1rZXk=}
 
 volumes:
-  skmarkethub_mysql_data:
+  postgres_data:
+  redis_data:

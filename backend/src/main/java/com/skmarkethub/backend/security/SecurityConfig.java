@@ -108,7 +108,8 @@ public class SecurityConfig {
                     "/api/auth/send-otp",
                     "/api/auth/verify-otp",
                     "/api/auth/send-mobile-otp",
-                    "/api/auth/login-mobile-otp").permitAll()
+                    "/api/auth/login-mobile-otp",
+                    "/api/payments/sandbox").permitAll()
 
                 .requestMatchers(HttpMethod.GET,
                     "/api/app/latest",

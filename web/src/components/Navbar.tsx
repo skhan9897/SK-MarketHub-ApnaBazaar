@@ -46,8 +46,8 @@ export const Navbar: React.FC<NavbarProps> = ({
             <ShoppingBag size={24} color="#2874F0" />
           </div>
           <div>
-            <h1 style={{ fontSize: '20px', fontWeight: '800', margin: 0, color: '#ffffff', letterSpacing: '0.5px' }}>SK-MarketHub</h1>
-            <span style={{ fontSize: '10px', color: '#FFE11B', fontWeight: '700', letterSpacing: '1px' }}>SHOP SMART. LIVE BETTER.</span>
+            <h1 style={{ fontSize: '20px', fontWeight: '800', margin: 0, color: '#ffffff', letterSpacing: '0.5px' }}>SK BazaarHub</h1>
+            <span style={{ fontSize: '10px', color: '#FFE11B', fontWeight: '700', letterSpacing: '1px' }}>INDIA'S FAVORITE SHOPPING MARKETPLACE</span>
           </div>
         </div>
 
