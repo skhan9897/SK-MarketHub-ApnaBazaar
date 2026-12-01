@@ -1,12 +1,13 @@
 :root {
-  --primary-navy: #2874F0;
-  --secondary-navy: #1751A8;
-  --accent-gold: #FFE11B;
+  --primary-saffron: #FF9933;
+  --primary-navy: #000080;
+  --secondary-green: #138808;
+  --accent-gold: #FF9933;
   --background-ivory: #F1F3F6;
   --surface-white: #FFFFFF;
   --text-primary: #212121;
   --text-secondary: #878787;
-  --success-green: #388E3C;
+  --success-green: #138808;
   --error-red: #D94B4B;
   --border-color: #E0E0E0;
   --radius-card: 12px;

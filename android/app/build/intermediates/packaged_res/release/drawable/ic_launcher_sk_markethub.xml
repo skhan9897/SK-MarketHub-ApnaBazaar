@@ -5,37 +5,39 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- Background Circle -->
+    <!-- Background Circle (Ashoka Navy) -->
     <path
-        android:fillColor="#080B14"
+        android:fillColor="#000080"
         android:pathData="M54,0C24.18,0 0,24.18 0,54C0,83.82 24.18,108 54,108C83.82,108 108,83.82 108,54C108,24.18 83.82,0 54,0Z" />
 
-    <!-- Outer Gold Ring -->
+    <!-- Indian Flag Saffron Band (Top) -->
     <path
-        android:strokeColor="#D4AF37"
-        android:strokeWidth="3"
-        android:pathData="M54,6C27.49,6 6,27.49 6,54C6,80.51 27.49,102 54,102C80.51,102 102,80.51 102,54C102,27.49 80.51,6 54,6Z" />
+        android:fillColor="#FF9933"
+        android:pathData="M14,14 L94,14 C94,28 85,38 72,38 L36,38 C23,38 14,28 14,14 Z" />
 
-    <!-- Inner Navy Shield -->
+    <!-- Indian Flag White Band (Middle) -->
     <path
-        android:fillColor="#101B35"
-        android:pathData="M54,14C31.91,14 14,31.91 14,54C14,76.09 31.91,94 54,94C76.09,94 94,76.09 94,54C94,31.91 76.09,14 54,14Z" />
+        android:fillColor="#FFFFFF"
+        android:pathData="M14,38 L94,38 L94,70 L14,70 Z" />
 
-    <!-- Shopping Bag Handle (Gold) -->
+    <!-- Indian Flag Green Band (Bottom) -->
     <path
-        android:strokeColor="#E7B85C"
-        android:strokeWidth="4"
-        android:strokeLineCap="round"
-        android:pathData="M44,40 C44,32 64,32 64,40" />
+        android:fillColor="#138808"
+        android:pathData="M14,70 L94,70 C94,84 85,94 72,94 L36,94 C23,94 14,84 14,70 Z" />
 
-    <!-- Shopping Bag Body (Gold) -->
+    <!-- Ashoka Chakra (24-Spoke Navy Blue Wheel in Center) -->
     <path
-        android:fillColor="#E7B85C"
-        android:pathData="M34,38 L74,38 L78,74 C78,77 75,80 72,80 L36,80 C33,80 30,77 30,74 Z" />
+        android:strokeColor="#000080"
+        android:strokeWidth="2"
+        android:pathData="M54,42C47.37,42 42,47.37 42,54C42,60.63 47.37,66 54,66C60.63,66 66,60.63 66,54C66,47.37 60.63,42 54,42Z" />
 
-    <!-- Inner Navy Monogram "SK" -->
     <path
-        android:fillColor="#080B14"
-        android:pathData="M40,48 L46,48 C48,48 49,49 49,51 C49,53 47,54 45,54 L42,54 L47,62 L43,62 L39,54 L39,62 L37,62 L37,48 Z M53,48 L56,48 L56,53 L62,48 L65,48 L60,53 L66,62 L63,62 L58,55 L56,57 L56,62 L53,62 Z" />
+        android:fillColor="#000080"
+        android:pathData="M54,52C52.9,52 52,52.9 52,54C52,55.1 52.9,56 54,56C55.1,56 56,55.1 56,54C56,52.9 55.1,52 54,52Z" />
+
+    <!-- Shopping Bag Icon (Saffron & Green Accent) -->
+    <path
+        android:fillColor="#FF9933"
+        android:pathData="M44,40 C44,34 64,34 64,40 M36,44 L72,44 L75,72 C75,75 72,78 69,78 L39,78 C36,78 33,75 33,72 Z" />
 
 </vector>

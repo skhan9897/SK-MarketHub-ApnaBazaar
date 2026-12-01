@@ -26,12 +26,12 @@ export const Navbar: React.FC<NavbarProps> = ({
   const hasRole = (role: string) => user?.roles?.includes(role);
 
   return (
-    <header style={{ backgroundColor: '#2874F0', color: '#ffffff', boxShadow: '0 2px 10px rgba(0,0,0,0.12)' }}>
+    <header style={{ backgroundColor: '#000080', color: '#ffffff', boxShadow: '0 2px 10px rgba(0,0,0,0.15)' }}>
 
-      {/* Top Announcement Bar */}
-      <div style={{ backgroundColor: '#1751A8', color: '#FFE11B', padding: '6px 16px', fontSize: '12px', textAlign: 'center', fontWeight: 700, letterSpacing: '0.5px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+      {/* Top Announcement Bar (Indian Saffron) */}
+      <div style={{ backgroundColor: '#FF9933', color: '#000080', padding: '6px 16px', fontSize: '12px', textAlign: 'center', fontWeight: 800, letterSpacing: '0.5px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
         <Sparkles size={14} />
-        <span>Free Express Delivery on orders above ₹500 | SHOP SMART. LIVE BETTER.</span>
+        <span>🇮🇳 INDIA'S FAVORITE MARKETPLACE | Free Express Delivery on orders above ₹500</span>
       </div>
 
       {/* Main Navbar */}
@@ -42,12 +42,12 @@ export const Navbar: React.FC<NavbarProps> = ({
           onClick={() => setCurrentTab('catalog')}
           style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer' }}
         >
-          <div style={{ backgroundColor: '#FFE11B', borderRadius: '10px', padding: '8px', display: 'flex', boxShadow: '0 2px 8px rgba(0,0,0,0.15)' }}>
-            <ShoppingBag size={24} color="#2874F0" />
+          <div style={{ backgroundColor: '#FF9933', borderRadius: '10px', padding: '8px', display: 'flex', boxShadow: '0 2px 8px rgba(0,0,0,0.2)' }}>
+            <ShoppingBag size={24} color="#000080" />
           </div>
           <div>
-            <h1 style={{ fontSize: '20px', fontWeight: '800', margin: 0, color: '#ffffff', letterSpacing: '0.5px' }}>SK BazaarHub</h1>
-            <span style={{ fontSize: '10px', color: '#FFE11B', fontWeight: '700', letterSpacing: '1px' }}>INDIA'S FAVORITE SHOPPING MARKETPLACE</span>
+            <h1 style={{ fontSize: '20px', fontWeight: '800', margin: 0, color: '#ffffff', letterSpacing: '0.5px' }}>SK-MarketHub</h1>
+            <span style={{ fontSize: '10px', color: '#FF9933', fontWeight: '800', letterSpacing: '1px' }}>🇮🇳 SHOP SMART. LIVE BETTER.</span>
           </div>
         </div>
 
@@ -76,7 +76,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               right: '2px',
               top: '2px',
               bottom: '2px',
-              backgroundColor: '#FFE11B',
+              backgroundColor: '#FF9933',
               border: 'none',
               borderRadius: '2px',
               padding: '0 12px',
@@ -86,7 +86,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               justifyContent: 'center'
             }}
           >
-            <Search size={18} color="#2874F0" />
+            <Search size={18} color="#000080" />
           </button>
         </div>
 
@@ -96,14 +96,14 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             onClick={() => setCurrentTab('catalog')}
             style={{
-              background: currentTab === 'catalog' ? '#1751A8' : 'transparent',
+              background: currentTab === 'catalog' ? '#FF9933' : 'transparent',
               border: 'none',
-              color: currentTab === 'catalog' ? '#FFE11B' : '#ffffff',
+              color: currentTab === 'catalog' ? '#000080' : '#ffffff',
               padding: '8px 14px',
               borderRadius: '6px',
               cursor: 'pointer',
               fontSize: '14px',
-              fontWeight: 700
+              fontWeight: 800
             }}
           >
             Catalog
@@ -112,20 +112,20 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             onClick={() => setCurrentTab('download-app')}
             style={{
-              background: currentTab === 'download-app' ? '#1751A8' : 'transparent',
+              background: currentTab === 'download-app' ? '#FF9933' : 'transparent',
               border: 'none',
-              color: currentTab === 'download-app' ? '#FFE11B' : '#ffffff',
+              color: currentTab === 'download-app' ? '#000080' : '#ffffff',
               padding: '8px 14px',
               borderRadius: '6px',
               cursor: 'pointer',
               fontSize: '14px',
-              fontWeight: 700,
+              fontWeight: 800,
               display: 'flex',
               alignItems: 'center',
               gap: '6px'
             }}
           >
-            <Smartphone size={16} color="#FFE11B" />
+            <Smartphone size={16} color={currentTab === 'download-app' ? '#000080' : '#FF9933'} />
             <span>Android App</span>
           </button>
 
@@ -134,7 +134,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <button
                 onClick={() => setCurrentTab('wishlist')}
                 style={{
-                  background: currentTab === 'wishlist' ? '#1751A8' : 'transparent',
+                  background: currentTab === 'wishlist' ? '#FF9933' : 'transparent',
                   border: 'none',
                   color: '#ffffff',
                   padding: '8px 12px',
@@ -149,7 +149,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <Heart size={18} color="#ffffff" />
                 <span>Wishlist</span>
                 {wishlistCount > 0 && (
-                  <span style={{ backgroundColor: '#FFE11B', color: '#2874F0', fontSize: '10px', borderRadius: '10px', padding: '2px 6px', fontWeight: 'bold' }}>
+                  <span style={{ backgroundColor: '#138808', color: '#ffffff', fontSize: '10px', borderRadius: '10px', padding: '2px 6px', fontWeight: 'bold' }}>
                     {wishlistCount}
                   </span>
                 )}
@@ -158,7 +158,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <button
                 onClick={() => setCurrentTab('cart')}
                 style={{
-                  background: currentTab === 'cart' ? '#1751A8' : 'transparent',
+                  background: currentTab === 'cart' ? '#FF9933' : 'transparent',
                   border: 'none',
                   color: '#ffffff',
                   padding: '8px 12px',
@@ -169,10 +169,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                   gap: '6px'
                 }}
               >
-                <ShoppingCart size={18} color="#FFE11B" />
+                <ShoppingCart size={18} color="#FF9933" />
                 <span>Cart</span>
                 {cartCount > 0 && (
-                  <span style={{ backgroundColor: '#FFE11B', color: '#2874F0', fontSize: '10px', borderRadius: '10px', padding: '2px 6px', fontWeight: 'bold' }}>
+                  <span style={{ backgroundColor: '#138808', color: '#ffffff', fontSize: '10px', borderRadius: '10px', padding: '2px 6px', fontWeight: 'bold' }}>
                     {cartCount}
                   </span>
                 )}
@@ -181,7 +181,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <button
                 onClick={() => setCurrentTab('orders')}
                 style={{
-                  background: currentTab === 'orders' ? '#1751A8' : 'transparent',
+                  background: currentTab === 'orders' ? '#FF9933' : 'transparent',
                   border: 'none',
                   color: '#ffffff',
                   padding: '8px 12px',
@@ -200,7 +200,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               onClick={() => setCurrentTab('seller')}
               style={{
-                background: currentTab === 'seller' ? '#2e7d32' : '#388E3C',
+                background: currentTab === 'seller' ? '#138808' : '#138808',
                 border: 'none',
                 color: '#ffffff',
                 padding: '8px 14px',
@@ -222,9 +222,9 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               onClick={() => setCurrentTab('admin')}
               style={{
-                background: currentTab === 'admin' ? '#e6c310' : '#FFE11B',
+                background: currentTab === 'admin' ? '#e68a00' : '#FF9933',
                 border: 'none',
-                color: '#2874F0',
+                color: '#000080',
                 padding: '8px 14px',
                 borderRadius: '6px',
                 cursor: 'pointer',
@@ -289,7 +289,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => setCurrentTab('auth')}
               style={{
                 background: '#ffffff',
-                color: '#2874F0',
+                color: '#000080',
                 border: '1px solid #ffffff',
                 padding: '8px 20px',
                 borderRadius: '4px',
