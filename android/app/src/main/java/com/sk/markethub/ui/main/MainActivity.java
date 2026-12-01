@@ -60,6 +60,18 @@ public class MainActivity extends AppCompatActivity {
         });
 
         checkForAppUpdates();
+        startKeepAlivePinger();
+    }
+
+    private void startKeepAlivePinger() {
+        new Thread(() -> {
+            while (!isFinishing()) {
+                try {
+                    ApiClient.getService().getCategories().execute();
+                    Thread.sleep(240000); // Ping every 4 minutes to keep Render container awake
+                } catch (Exception ignored) {}
+            }
+        }).start();
     }
 
     private void checkForAppUpdates() {

@@ -46,8 +46,8 @@ public class ApiClient {
             logging.setLevel(HttpLoggingInterceptor.Level.BODY);
 
             OkHttpClient client = new OkHttpClient.Builder()
-                    .connectTimeout(15, TimeUnit.SECONDS)
-                    .readTimeout(15, TimeUnit.SECONDS)
+                    .connectTimeout(30, TimeUnit.SECONDS)
+                    .readTimeout(30, TimeUnit.SECONDS)
                     .addInterceptor(new Interceptor() {
                         @Override
                         public Response intercept(Chain chain) throws IOException {
@@ -60,7 +60,26 @@ public class ApiClient {
                             }
                             
                             Request request = requestBuilder.build();
-                            return chain.proceed(request);
+                            Response response = null;
+                            boolean responseOK = false;
+                            int tryCount = 0;
+
+                            while (!responseOK && tryCount < 3) {
+                                try {
+                                    if (response != null) {
+                                        response.close();
+                                    }
+                                    response = chain.proceed(request);
+                                    responseOK = response.isSuccessful();
+                                } catch (Exception e) {
+                                    tryCount++;
+                                    if (tryCount >= 3) throw e;
+                                    try {
+                                        Thread.sleep(2000);
+                                    } catch (InterruptedException ignored) {}
+                                }
+                            }
+                            return response != null ? response : chain.proceed(request);
                         }
                     })
                     .addInterceptor(logging)

@@ -31,6 +31,25 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
+// 3-Tier Auto-Retry Interceptor for Render Cold-Start Waking Up Resilience
+api.interceptors.response.use(
+  (response) => response,
+  async (error) => {
+    const config = error.config;
+    if (!config || config._retryCount >= 3) {
+      return Promise.reject(error);
+    }
+    config._retryCount = config._retryCount || 0;
+    const status = error.response ? error.response.status : 0;
+    if (status === 502 || status === 503 || status === 504 || status === 0) {
+      config._retryCount += 1;
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+      return api(config);
+    }
+    return Promise.reject(error);
+  }
+);
+
 export const authService = {
   login: async (email: string, password: string): Promise<AuthResponse> => {
     const res = await api.post<AuthResponse>('/auth/login', { email, password });

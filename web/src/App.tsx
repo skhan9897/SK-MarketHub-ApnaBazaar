@@ -24,6 +24,13 @@ export function App() {
 
   useEffect(() => {
     checkAuth();
+
+    // 4-minute Keep-Alive Ping to prevent Render Cold-Start Sleep Mode
+    const pingInterval = setInterval(() => {
+      fetch('/actuator/health').catch(() => {});
+    }, 240000);
+
+    return () => clearInterval(pingInterval);
   }, []);
 
   useEffect(() => {
