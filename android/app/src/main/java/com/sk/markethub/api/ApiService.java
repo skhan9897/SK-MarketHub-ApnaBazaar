@@ -42,6 +42,9 @@ public interface ApiService {
     @GET("app/latest")
     Call<Map<String, Object>> getLatestAppRelease();
 
+    @GET("app/deployment-status")
+    Call<Map<String, Object>> getDeploymentStatus();
+
     // Catalog
     @GET("categories")
     Call<List<Category>> getCategories();

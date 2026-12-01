@@ -9,6 +9,7 @@ import { SellerDashboardPage } from './pages/SellerDashboardPage';
 import { AdminDashboardPage } from './pages/AdminDashboardPage';
 import { SupportDashboardPage } from './pages/SupportDashboardPage';
 import { DownloadAppPage } from './pages/DownloadAppPage';
+import { MaintenanceOverlay } from './components/MaintenanceOverlay';
 import { authService, cartService, wishlistService } from './services/api';
 import type { User } from './types';
 import './App.css';
@@ -87,6 +88,7 @@ export function App() {
 
   return (
     <div style={{ minHeight: '100vh', backgroundColor: '#F8F7F3', fontFamily: 'system-ui, -apple-system, sans-serif' }}>
+      <MaintenanceOverlay />
       {showSplash && <SplashScreen onComplete={() => setShowSplash(false)} />}
 
       <Navbar

@@ -97,6 +97,10 @@ export const appService = {
   getLatestRelease: async () => {
     const res = await api.get('/app/latest');
     return res.data;
+  },
+  getDeploymentStatus: async () => {
+    const res = await api.get('/app/deployment-status');
+    return res.data;
   }
 };
 

@@ -1,7 +1,5 @@
 package com.sk.markethub.ui.main;
 
-import android.content.Intent;
-import android.net.Uri;
 import android.os.Bundle;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
@@ -14,23 +12,11 @@ import com.sk.markethub.ui.cart.CartFragment;
 import com.sk.markethub.ui.catalog.CatalogFragment;
 import com.sk.markethub.ui.orders.OrdersFragment;
 import com.sk.markethub.ui.portals.PortalsFragment;
-
-import java.util.Map;
-import retrofit2.Call;
-import retrofit2.Callback;
-import retrofit2.Response;
+import com.sk.markethub.util.UpdateManager;
 
 public class MainActivity extends AppCompatActivity {
 
     private BottomNavigationView bottomNav;
-
-    private int getLocalVersionCode() {
-        try {
-            return getPackageManager().getPackageInfo(getPackageName(), 0).versionCode;
-        } catch (Exception e) {
-            return 1;
-        }
-    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -59,7 +45,7 @@ public class MainActivity extends AppCompatActivity {
             return false;
         });
 
-        checkForAppUpdates();
+        checkForAppUpdatesAndMaintenance();
         startKeepAlivePinger();
     }
 
@@ -74,37 +60,33 @@ public class MainActivity extends AppCompatActivity {
         }).start();
     }
 
-    private void checkForAppUpdates() {
-        ApiClient.getService().getLatestAppRelease().enqueue(new Callback<Map<String, Object>>() {
+    private void checkForAppUpdatesAndMaintenance() {
+        UpdateManager.checkDeploymentAndUpdates(this, new UpdateManager.UpdateCheckCallback() {
             @Override
-            public void onResponse(Call<Map<String, Object>> call, Response<Map<String, Object>> response) {
-                if (response.isSuccessful() && response.body() != null) {
-                    Map<String, Object> data = response.body();
-                    Number serverVersionCodeNum = (Number) data.get("latestVersionCode");
-                    int serverVersionCode = serverVersionCodeNum != null ? serverVersionCodeNum.intValue() : 1;
-                    String versionName = (String) data.get("latestVersionName");
-                    String releaseNotes = (String) data.get("releaseNotes");
-                    String downloadUrl = (String) data.get("downloadUrl");
-
-                    int localVersionCode = getLocalVersionCode();
-
-                    if (serverVersionCode > localVersionCode) {
-                        new AlertDialog.Builder(MainActivity.this)
-                                .setTitle("Update Available: v" + versionName)
-                                .setMessage(releaseNotes != null ? releaseNotes : "A new version of SK-MarketHub is available!")
-                                .setPositiveButton("Update Now", (dialog, which) -> {
-                                    String targetUrl = (downloadUrl != null && !downloadUrl.isBlank()) ? downloadUrl : "https://sk-markethub-apnabazaar.onrender.com/download-app";
-                                    Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(targetUrl));
-                                    startActivity(intent);
-                                })
-                                .setNegativeButton("Later", null)
-                                .show();
-                    }
-                }
+            public void onMaintenanceActive(String message) {
+                new AlertDialog.Builder(MainActivity.this)
+                        .setTitle("🇮🇳 SK-MarketHub Server Maintenance")
+                        .setMessage(message != null ? message : "SK-MarketHub is being updated. Please wait while we deploy the latest improvements.")
+                        .setCancelable(false)
+                        .setPositiveButton("Retry Status", (dialog, which) -> checkForAppUpdatesAndMaintenance())
+                        .show();
             }
 
             @Override
-            public void onFailure(Call<Map<String, Object>> call, Throwable t) {}
+            public void onUpdateAvailable(String versionName, String releaseNotes, String downloadUrl) {
+                new AlertDialog.Builder(MainActivity.this)
+                        .setTitle("🚀 Update Available: v" + versionName)
+                        .setMessage(releaseNotes != null ? releaseNotes : "A new version of SK-MarketHub is available!")
+                        .setCancelable(false)
+                        .setPositiveButton("Update Now", (dialog, which) -> {
+                            UpdateManager.startApkDownload(MainActivity.this, downloadUrl);
+                        })
+                        .setNegativeButton("Later", null)
+                        .show();
+            }
+
+            @Override
+            public void onNormalOperation() {}
         });
     }
 

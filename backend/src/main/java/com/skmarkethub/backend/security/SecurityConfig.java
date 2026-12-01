@@ -109,10 +109,12 @@ public class SecurityConfig {
                     "/api/auth/verify-otp",
                     "/api/auth/send-mobile-otp",
                     "/api/auth/login-mobile-otp",
-                    "/api/payments/sandbox").permitAll()
+                    "/api/payments/sandbox",
+                    "/api/app/deployment-webhook").permitAll()
 
                 .requestMatchers(HttpMethod.GET,
                     "/api/app/latest",
+                    "/api/app/deployment-status",
                     "/api/categories", "/api/categories/**",
                     "/api/brands", "/api/brands/**",
                     "/api/products", "/api/products/**").permitAll()

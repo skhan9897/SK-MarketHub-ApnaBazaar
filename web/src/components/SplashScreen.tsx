@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ShoppingBag, Sparkles } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
 
 interface SplashScreenProps {
   onComplete: () => void;
@@ -8,13 +8,13 @@ interface SplashScreenProps {
 
 export const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete, statusMessage }) => {
   const [fading, setFading] = useState(false);
-  const [currentMessage, setCurrentMessage] = useState('Initializing SK-MarketHub...');
+  const [currentMessage, setCurrentMessage] = useState('Connecting to SK-MarketHub...');
 
   const messages = [
-    'Initializing SK-MarketHub...',
-    'Connecting securely...',
-    'Preparing your shopping experience...',
-    'Loading marketplace...'
+    '🇮🇳 Welcome to SK-MarketHub',
+    'India\'s Favorite Shopping Marketplace...',
+    'Connecting securely with Verified OTP...',
+    'SHOP SMART. LIVE BETTER.'
   ];
 
   useEffect(() => {
@@ -24,12 +24,11 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete, statusMe
       setCurrentMessage(messages[msgIdx]);
     }, 1200);
 
-    // Safety timeout: transition after 3.5 seconds max or when complete
     const timer = setTimeout(() => {
       setFading(true);
       setTimeout(() => {
         onComplete();
-      }, 500); // 500ms fade duration
+      }, 500);
     }, 3500);
 
     return () => {
@@ -46,7 +45,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete, statusMe
         left: 0,
         right: 0,
         bottom: 0,
-        backgroundColor: '#080B14',
+        backgroundColor: '#000080',
         zIndex: 9999,
         display: 'flex',
         flexDirection: 'column',
@@ -58,50 +57,37 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete, statusMe
         pointerEvents: fading ? 'none' : 'auto'
       }}
     >
-      {/* Background Soft Radial Gold Aura */}
+      {/* Background Soft Saffron/Green Aura */}
       <div
         style={{
           position: 'absolute',
-          width: '350px',
-          height: '350px',
+          width: '400px',
+          height: '400px',
           borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, rgba(8, 11, 20, 0) 70%)',
+          background: 'radial-gradient(circle, rgba(255, 153, 51, 0.2) 0%, rgba(0, 0, 128, 0) 70%)',
           pointerEvents: 'none'
         }}
       />
 
-      {/* Emblem Box */}
+      {/* HD Waving Indian Flag Image Frame */}
       <div
         style={{
           position: 'relative',
-          backgroundColor: '#101B35',
-          border: '2px solid #D4AF37',
-          borderRadius: '20px',
-          padding: '24px',
-          boxShadow: '0 0 30px rgba(212, 175, 55, 0.3)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          marginBottom: '24px',
-          animation: 'pulse 2s infinite'
+          borderRadius: '16px',
+          padding: '8px',
+          backgroundColor: '#ffffff',
+          boxShadow: '0 0 35px rgba(255, 153, 51, 0.4)',
+          marginBottom: '20px',
+          animation: 'pulse 2s infinite',
+          maxWidth: '300px',
+          overflow: 'hidden'
         }}
       >
-        <ShoppingBag size={56} color="#E7B85C" />
-        <div
-          style={{
-            position: 'absolute',
-            bottom: '18px',
-            fontSize: '11px',
-            fontWeight: 800,
-            color: '#080B14',
-            backgroundColor: '#E7B85C',
-            padding: '1px 6px',
-            borderRadius: '4px',
-            letterSpacing: '1px'
-          }}
-        >
-          SK
-        </div>
+        <img
+          src="/indian_flag.png"
+          alt="Indian Waving Flag"
+          style={{ width: '280px', height: '160px', objectFit: 'cover', borderRadius: '12px' }}
+        />
       </div>
 
       {/* Brand Title */}
@@ -110,7 +96,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete, statusMe
           fontSize: '32px',
           fontWeight: 800,
           margin: '0 0 6px 0',
-          color: '#E7B85C',
+          color: '#FF9933',
           letterSpacing: '1px',
           fontFamily: 'system-ui, sans-serif'
         }}
@@ -122,37 +108,37 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete, statusMe
       <div
         style={{
           fontSize: '13px',
-          fontWeight: 700,
-          color: '#F5D994',
+          fontWeight: 800,
+          color: '#FFFFFF',
           letterSpacing: '2px',
-          marginBottom: '40px',
+          marginBottom: '32px',
           display: 'flex',
           alignItems: 'center',
           gap: '6px'
         }}
       >
-        <Sparkles size={14} color="#D4AF37" />
-        <span>SHOP SMART. LIVE BETTER.</span>
-        <Sparkles size={14} color="#D4AF37" />
+        <Sparkles size={14} color="#FF9933" />
+        <span>🇮🇳 INDIA'S FAVORITE MARKETPLACE</span>
+        <Sparkles size={14} color="#138808" />
       </div>
 
-      {/* Metallic Gold Circular Progress Ring */}
+      {/* Tricolor Circular Progress Ring */}
       <div style={{ position: 'relative', width: '48px', height: '48px', marginBottom: '16px' }}>
         <div
           style={{
             width: '100%',
             height: '100%',
             borderRadius: '50%',
-            border: '3px solid #172A49',
-            borderTopColor: '#D4AF37',
-            borderRightColor: '#E7B85C',
+            border: '4px solid #138808',
+            borderTopColor: '#FF9933',
+            borderRightColor: '#FFFFFF',
             animation: 'spin 1s linear infinite'
           }}
         />
       </div>
 
       {/* Loading Status Text */}
-      <div style={{ fontSize: '13px', color: '#B9C2D1', letterSpacing: '0.5px' }}>
+      <div style={{ fontSize: '13px', color: '#FFE0B2', fontWeight: 700, letterSpacing: '0.5px' }}>
         {statusMessage || currentMessage}
       </div>
 
