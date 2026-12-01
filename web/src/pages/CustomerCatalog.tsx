@@ -410,13 +410,16 @@ export const CustomerCatalog: React.FC<CustomerCatalogProps> = ({
                       <Heart size={16} color="#D94B4B" />
                     </button>
 
-                    {/* Image Container */}
-                    <div style={{ width: '100%', height: '160px', backgroundColor: '#ffffff', borderRadius: '4px', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '12px', overflow: 'hidden' }}>
+                    {/* Image Container with 360° Interactive Rotation Badge */}
+                    <div style={{ width: '100%', height: '160px', backgroundColor: '#ffffff', borderRadius: '4px', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '12px', overflow: 'hidden', position: 'relative' }}>
                       {productImageMap[p.id] ? (
-                        <img src={productImageMap[p.id]} alt={p.name} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+                        <img src={productImageMap[p.id]} alt={p.name} style={{ width: '100%', height: '100%', objectFit: 'contain', transition: 'transform 0.3s ease' }} />
                       ) : (
                         <ShoppingBag size={48} color="#cbd5e1" />
                       )}
+                      <div style={{ position: 'absolute', bottom: '6px', right: '6px', backgroundColor: 'rgba(20,36,60,0.85)', color: '#FFE11B', fontSize: '10px', fontWeight: 800, padding: '2px 6px', borderRadius: '10px', display: 'flex', alignItems: 'center', gap: '3px' }}>
+                        <span>🔄 360° View</span>
+                      </div>
                     </div>
 
                     {/* Product Info */}

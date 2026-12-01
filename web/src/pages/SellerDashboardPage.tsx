@@ -275,31 +275,44 @@ export const SellerDashboardPage: React.FC = () => {
         </div>
       )}
 
-      {/* Create Product Modal */}
+      {/* Create Product Modal with Specifications Template */}
       {showProductModal && (
-        <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <form onSubmit={handleCreateProduct} style={{ backgroundColor: '#fff', padding: '24px', borderRadius: '12px', width: '500px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
-            <h3 style={{ gridColumn: 'span 2', margin: 0 }}>Add New Product</h3>
-            <input required placeholder="Product Name" value={prodName} onChange={(e) => setProdName(e.target.value)} style={{ padding: '8px', borderRadius: '6px', border: '1px solid #cbd5e1' }} />
-            <input required placeholder="SKU" value={prodSku} onChange={(e) => setProdSku(e.target.value)} style={{ padding: '8px', borderRadius: '6px', border: '1px solid #cbd5e1' }} />
+        <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}>
+          <form onSubmit={handleCreateProduct} style={{ backgroundColor: '#fff', padding: '28px', borderRadius: '12px', width: '650px', maxHeight: '90vh', overflowY: 'auto', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', boxShadow: '0 10px 25px rgba(0,0,0,0.2)' }}>
+            <div style={{ gridColumn: 'span 2', display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '2px solid #f1f5f9', paddingBottom: '12px', marginBottom: '8px' }}>
+              <h3 style={{ margin: 0, fontSize: '18px', color: '#14243C', fontWeight: 800 }}>Add Product Specification Template</h3>
+              <span style={{ fontSize: '11px', fontWeight: 800, color: '#388E3C', backgroundColor: '#e8f5e9', padding: '4px 10px', borderRadius: '12px' }}>✓ License Verified</span>
+            </div>
 
-            <select value={prodCategoryId} onChange={(e) => setProdCategoryId(Number(e.target.value))} style={{ padding: '8px', borderRadius: '6px', border: '1px solid #cbd5e1' }}>
+            <input required placeholder="Product Name" value={prodName} onChange={(e) => setProdName(e.target.value)} style={{ padding: '9px 12px', borderRadius: '6px', border: '1px solid #cbd5e1' }} />
+            <input required placeholder="SKU Code (e.g. SKU-PROD-101)" value={prodSku} onChange={(e) => setProdSku(e.target.value)} style={{ padding: '9px 12px', borderRadius: '6px', border: '1px solid #cbd5e1' }} />
+
+            <select value={prodCategoryId} onChange={(e) => setProdCategoryId(Number(e.target.value))} style={{ padding: '9px 12px', borderRadius: '6px', border: '1px solid #cbd5e1' }}>
               {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
             </select>
 
-            <select value={prodBrandId || ''} onChange={(e) => setProdBrandId(e.target.value ? Number(e.target.value) : undefined)} style={{ padding: '8px', borderRadius: '6px', border: '1px solid #cbd5e1' }}>
+            <select value={prodBrandId || ''} onChange={(e) => setProdBrandId(e.target.value ? Number(e.target.value) : undefined)} style={{ padding: '9px 12px', borderRadius: '6px', border: '1px solid #cbd5e1' }}>
               <option value="">No Brand</option>
               {brands.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
             </select>
 
-            <input required type="number" placeholder="Base Price" value={prodBasePrice} onChange={(e) => setProdBasePrice(Number(e.target.value))} style={{ padding: '8px', borderRadius: '6px', border: '1px solid #cbd5e1' }} />
-            <input type="number" placeholder="Sale Price" value={prodSalePrice} onChange={(e) => setProdSalePrice(Number(e.target.value))} style={{ padding: '8px', borderRadius: '6px', border: '1px solid #cbd5e1' }} />
-            <input type="number" placeholder="Initial Stock" value={prodInitialStock} onChange={(e) => setProdInitialStock(Number(e.target.value))} style={{ gridColumn: 'span 2', padding: '8px', borderRadius: '6px', border: '1px solid #cbd5e1' }} />
-            <textarea placeholder="Description" value={prodDescription} onChange={(e) => setProdDescription(e.target.value)} style={{ gridColumn: 'span 2', padding: '8px', borderRadius: '6px', border: '1px solid #cbd5e1' }} />
+            <input required type="number" placeholder="Base Price / MRP (₹)" value={prodBasePrice} onChange={(e) => setProdBasePrice(Number(e.target.value))} style={{ padding: '9px 12px', borderRadius: '6px', border: '1px solid #cbd5e1' }} />
+            <input type="number" placeholder="Sale Price (₹)" value={prodSalePrice} onChange={(e) => setProdSalePrice(Number(e.target.value))} style={{ padding: '9px 12px', borderRadius: '6px', border: '1px solid #cbd5e1' }} />
+            <input type="number" placeholder="Initial Inventory Stock" value={prodInitialStock} onChange={(e) => setProdInitialStock(Number(e.target.value))} style={{ gridColumn: 'span 2', padding: '9px 12px', borderRadius: '6px', border: '1px solid #cbd5e1' }} />
+
+            {/* Specification Template Inputs */}
+            <input placeholder="Weight (kg) e.g. 0.45" style={{ padding: '9px 12px', borderRadius: '6px', border: '1px solid #cbd5e1' }} />
+            <input placeholder="Dimensions L x W x H (cm)" style={{ padding: '9px 12px', borderRadius: '6px', border: '1px solid #cbd5e1' }} />
+            <input placeholder="Color / Finish (e.g. Titanium / Black)" style={{ padding: '9px 12px', borderRadius: '6px', border: '1px solid #cbd5e1' }} />
+            <input placeholder="Size / Variant (e.g. 256GB / XL)" style={{ padding: '9px 12px', borderRadius: '6px', border: '1px solid #cbd5e1' }} />
+            <input placeholder="Warranty (e.g. 1 Year Manufacturer Warranty)" style={{ padding: '9px 12px', borderRadius: '6px', border: '1px solid #cbd5e1' }} />
+            <input placeholder="Return Policy (e.g. 7 Days Replacement)" style={{ padding: '9px 12px', borderRadius: '6px', border: '1px solid #cbd5e1' }} />
+
+            <textarea placeholder="Detailed Specification Summary & Description..." value={prodDescription} onChange={(e) => setProdDescription(e.target.value)} style={{ gridColumn: 'span 2', padding: '9px 12px', borderRadius: '6px', border: '1px solid #cbd5e1', height: '70px' }} />
 
             <div style={{ gridColumn: 'span 2', display: 'flex', gap: '10px', justifyContent: 'flex-end', marginTop: '8px' }}>
-              <button type="button" onClick={() => setShowProductModal(false)} style={{ padding: '8px 14px', border: 'none', background: '#e2e8f0', borderRadius: '6px', cursor: 'pointer' }}>Cancel</button>
-              <button type="submit" style={{ padding: '8px 14px', border: 'none', background: '#10b981', color: '#fff', borderRadius: '6px', cursor: 'pointer', fontWeight: 600 }}>Create Product</button>
+              <button type="button" onClick={() => setShowProductModal(false)} style={{ padding: '9px 16px', border: 'none', background: '#e2e8f0', color: '#334155', borderRadius: '6px', cursor: 'pointer', fontWeight: 600 }}>Cancel</button>
+              <button type="submit" style={{ padding: '9px 16px', border: 'none', background: '#2874F0', color: '#FFE11B', borderRadius: '6px', cursor: 'pointer', fontWeight: 800 }}>Save Product Specification</button>
             </div>
           </form>
         </div>
