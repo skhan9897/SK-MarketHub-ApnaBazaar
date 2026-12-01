@@ -134,7 +134,11 @@ public class AuthService {
         String hashedOtp = passwordEncoder.encode(otpCode);
 
         // Remove old unverified OTPs for this mobile
-        mobileOtpRepository.deleteByMobile(cleanMobile);
+        try {
+            mobileOtpRepository.deleteByMobile(cleanMobile);
+        } catch (Exception e) {
+            // Non-fatal cleanup fallback
+        }
 
         MobileOtp otpEntity = new MobileOtp();
         otpEntity.setMobile(cleanMobile);
