@@ -181,6 +181,14 @@ export const orderService = {
     const res = await api.post<Order>('/orders/checkout', { addressId, couponCode });
     return res.data;
   },
+  createRazorpayOrder: async (orderId: number, amount: number) => {
+    const res = await api.post('/payments/razorpay/create-order', { orderId, amount });
+    return res.data;
+  },
+  verifyRazorpayPayment: async (payload: { orderId: number; razorpayOrderId: string; razorpayPaymentId: string; razorpaySignature: string }) => {
+    const res = await api.post('/payments/razorpay/verify-payment', payload);
+    return res.data;
+  },
   getUserOrders: async (): Promise<Order[]> => {
     const res = await api.get<Order[]>('/orders');
     return res.data;

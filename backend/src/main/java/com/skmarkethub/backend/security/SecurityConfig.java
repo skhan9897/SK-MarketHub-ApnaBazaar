@@ -110,6 +110,7 @@ public class SecurityConfig {
                     "/api/auth/send-mobile-otp",
                     "/api/auth/login-mobile-otp",
                     "/api/payments/sandbox",
+                    "/api/payments/razorpay/**",
                     "/api/app/deployment-webhook").permitAll()
 
                 .requestMatchers(HttpMethod.GET,

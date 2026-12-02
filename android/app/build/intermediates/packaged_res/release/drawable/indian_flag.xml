@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="280dp"
+    android:height="160dp"
+    android:viewportWidth="280"
+    android:viewportHeight="160">
+
+    <!-- Background Surface -->
+    <path
+        android:fillColor="#000080"
+        android:pathData="M0,0L280,0L280,160L0,160Z" />
+
+    <!-- Indian Flag Saffron Band (Top) -->
+    <path
+        android:fillColor="#FF9933"
+        android:pathData="M10,15 L270,15 C270,30 250,50 220,50 L60,50 C30,50 10,30 10,15 Z" />
+
+    <!-- Indian Flag White Band (Middle) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M10,50 L270,50 L270,110 L10,110 Z" />
+
+    <!-- Indian Flag Green Band (Bottom) -->
+    <path
+        android:fillColor="#138808"
+        android:pathData="M10,110 L270,110 C270,130 250,145 220,145 L60,145 C30,145 10,130 10,110 Z" />
+
+    <!-- Ashoka Chakra Outer Ring -->
+    <path
+        android:strokeColor="#000080"
+        android:strokeWidth="3"
+        android:pathData="M140,65C131.72,65 125,71.72 125,80C125,88.28 131.72,95 140,95C148.28,95 155,88.28 155,80C155,71.72 148.28,65 140,65Z" />
+
+    <!-- Ashoka Chakra Center Hub -->
+    <path
+        android:fillColor="#000080"
+        android:pathData="M140,76C137.79,76 136,77.79 136,80C136,82.21 137.79,84 140,84C142.21,84 144,82.21 144,80C144,77.79 142.21,76 140,76Z" />
+
+    <!-- 24 Spokes Radial Array -->
+    <path
+        android:strokeColor="#000080"
+        android:strokeWidth="1.5"
+        android:pathData="M140,65 L140,95 M125,80 L155,80 M129.39,69.39 L150.61,90.61 M129.39,90.61 L150.61,69.39 M132.5,65.67 L147.5,94.33 M132.5,94.33 L147.5,65.67 M125.67,72.5 L154.33,87.5 M125.67,87.5 L154.33,72.5" />
+
+</vector>

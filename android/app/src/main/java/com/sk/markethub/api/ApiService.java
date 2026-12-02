@@ -107,6 +107,12 @@ public interface ApiService {
     @POST("orders/{orderId}/pay")
     Call<Order> payOrder(@Path("orderId") Long orderId, @Body Map<String, Object> body);
 
+    @POST("payments/razorpay/create-order")
+    Call<Map<String, Object>> createRazorpayOrder(@Body Map<String, Object> body);
+
+    @POST("payments/razorpay/verify-payment")
+    Call<Map<String, Object>> verifyRazorpayPayment(@Body Map<String, Object> body);
+
     @POST("orders/{orderId}/refund")
     Call<Order> requestRefund(@Path("orderId") Long orderId, @Body Map<String, Object> body);
 
